@@ -7,6 +7,7 @@ import XLSX from 'xlsx';
 import { useItems } from '../../Context/ItemsContext';
 import { useTheme } from '../../Context/ThemeContext';
 import { getItems, insertItem } from '../../Services/Database';
+import { PROVIDER_PHONE } from "../../Constants/Config";
 
 const Settings = () => {
   const { theme, setTheme, colors } = useTheme();
@@ -15,7 +16,7 @@ const Settings = () => {
   const [password, setPassword] = React.useState("");
 
   const handleDeleteAll = () => {
-    if (password === '9930358070') {
+    if (password === PROVIDER_PHONE) {
       deleteAllItems();
       setPasswordModalVisible(false);
       setPassword("");
